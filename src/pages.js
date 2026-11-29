@@ -1,7 +1,6 @@
 import conf from "../config.json" with { type: "json" } 
-import crypto from "node:crypto"
 
-const htmlDef = {
+let htmlDef = {
     "/": `
     <html>
         <head>
