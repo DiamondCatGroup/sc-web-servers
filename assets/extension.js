@@ -176,6 +176,14 @@ class ScWebServers {
                 break
             case "unban":
                 this.server.send(JSON.stringify({ type: "user-unban", user: args.USER }))
+                break
+            case "admin":
+                this.server.send(JSON.stringify({ type: "admin-add", user: args.ADMIN }))
+                break
+            case "unadmin":
+                this.server.send(JSON.stringify({ type: "admin-delete", user: args.ADMIN }))
+            case "kick":
+                this.server.send(JSON.stringify({ type: "kick", user: args.ADMIN }))
         }
     }
 
