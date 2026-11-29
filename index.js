@@ -1,5 +1,5 @@
 import { app } from "./app.cjs";
-import defaultWorld from "world.scs" with { type: "json" } 
+import defaultWorld from "./world.scs" with { type: "json" } 
 import conf from "./config.json" with { type: "json" } 
 import htmlDef from "./src/pages.js";
 import crypto from "node:crypto"
@@ -11,9 +11,9 @@ let info = {
     inventory: {},
     pos: {},
     metadataSRV: {
-        userLimit: conf.userLimit||20,
+        userLimit: conf.userLimit|| 20,
         title: conf.title || "SosirsCraft server",
-        description: conf.description||"",
+        description: conf.description|| "",
         serverVersion: conf.serverapi || "1.1",
         currentUsers: 0,
         admins: ["admin"],
