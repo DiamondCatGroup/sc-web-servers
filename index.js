@@ -11,9 +11,9 @@ let info = {
     inventory: {},
     pos: {},
     metadataSRV: {
-        userLimit: 20,
+        userLimit: conf.userLimit||20,
         title: conf.title || "SosirsCraft server",
-        description: "SC Web Server",
+        description: conf.description||"",
         serverVersion: conf.serverapi || "1.1",
         currentUsers: 0,
         admins: ["admin"],
