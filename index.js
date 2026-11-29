@@ -1,5 +1,5 @@
 import { app } from "./app.cjs";
-import defaultWorld from "./multiplayer_default_world.json" with { type: "json" } 
+import defaultWorld from "world.scs" with { type: "json" } 
 import conf from "./config.json" with { type: "json" } 
 import htmlDef from "./src/pages.js";
 import crypto from "node:crypto"
