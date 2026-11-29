@@ -20,8 +20,16 @@ let info = {
         banned: [],
         whitelist: [],
         chatmuted: [],
-        whitelistRequired:false
+        whitelistRequired: false
     }
+}
+
+const securityCheck = (req, res, next) => {
+    const ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress
+    if (conf.bannedIps.includes(ip)) {
+        return res.status(403).json({ ok: false, error: "banned ip" })
+    }
+    return next()
 }
 
 app.use(function (req, res, next) {
@@ -29,28 +37,28 @@ app.use(function (req, res, next) {
     return next()
 })
 
-app.get('/', (req, res) => {
+app.get('/', securityCheck, (req, res) => {
     return res.status(200).send(htmlDef["/"])
 })
 
-app.get('/console/', (req, res) => {
+app.get('/console/', securityCheck, (req, res) => {
     return res.status(200).send(htmlDef["/console/"])
 })
 
-app.get('/admin-panel/', (req, res) => {
+app.get('/admin-panel/', securityCheck, (req, res) => {
     if (!req.query["user"]) { return res.status(400).json({ ok: false, statuscode: 400, error: "Invalid user" }) }
     if (info.metadataSRV.banned.includes(req.query["user"])) { return res.status(403).json({ ok: false, statuscode: 403, error: "Banned user" }) }
     if (!info.metadataSRV.admins.includes(req.query["user"])) { return res.status(403).json({ ok: false, statuscode: 403, error: "User not a admin" }) }
     return res.status(200).send(htmlDef["/admin-panel/"])
 })
 
-app.post('/admin-panel/login/', (req, res) => {
+app.post('/admin-panel/login/', securityCheck, (req, res) => {
     if (!req.body) return res.status(400).send(false)
     if (!req.body.password) return res.status(400).send(false)
     return res.status(200).send(crypto.createHash('sha256').update(conf.serverPass).digest('hex') === crypto.createHash('sha256').update(req.body.password).digest('hex'))
 })
 
-app.post('/console/', (req, res) => {
+app.post('/console/', securityCheck, (req, res) => {
     const cmd = req.body.command
     const pass = req.body.password
     if (!cmd) return res.status(400).json({ type: "error", text: "command not specified" })
@@ -63,7 +71,7 @@ app.post('/console/', (req, res) => {
     }
 })
 
-app.ws('/ws', function(ws, req) {
+app.ws('/ws', securityCheck, function(ws, req) {
     info.metadataSRV.currentUsers++
     ws.on('message', function(msg) {
         console.log(msg)
