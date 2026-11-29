@@ -89,6 +89,11 @@ app.ws('/ws', function(ws, req) {
                 if (info.metadataSRV.banned.includes(JSON.parse(msg).user)) info.metadataSRV.banned.splice(info.metadataSRV.banned.indexOf(JSON.parse(msg).user), 1)
                 else throw new Error("User is not banned")
             }
+            } else if (JSON.parse(msg).type === "kick") {
+                if (!info.metadataSRV.banned.includes(JSON.parse(msg).user)) info.metadataSRV.banned.push(JSON.parse(msg).user)
+                else throw new Error("User is banned")
+                if (info.metadataSRV.banned.includes(JSON.parse(msg).user)) info.metadataSRV.banned.splice(info.metadataSRV.banned.indexOf(JSON.parse(msg).user), 1)
+                else throw new Error("User is not banned")
         } catch (e) {
             console.error(`Error: ${e.message}`)
             ws.send(`Error: ${e.message}`)
