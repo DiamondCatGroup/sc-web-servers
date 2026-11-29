@@ -17,7 +17,9 @@ let info = {
         serverVersion: conf.serverapi || "1.1",
         currentUsers: 0,
         admins: ["admin"],
-        banned: []
+        banned: [],
+        whitelist: [],
+        whitelistRequired:false
     }
 }
 
