@@ -2,4 +2,4 @@
 - title in config.json
 - loca.lt subdomain in package.json
 - Pages content in pages.js
-- default world in multiplayer_default_world.json
+- default world in world.json
