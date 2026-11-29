@@ -8,9 +8,9 @@ const plugins = {
     load: loadPlug,
     getObj: PlugObj,
     data: dataPlug,
-    init: async (obj, info) => {
+    init: async (obj, info, dat = {}) => {
         const pl = await loadPlug(obj.path)
-        const data = dataPlug({}, obj, info)
+        const data = dataPlug(dat, obj, info)
         const plug = PlugObj(pl, data)
         return plug
     }
