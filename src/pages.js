@@ -47,6 +47,7 @@ const htmlDef = {
         </head>
         <body>
             <h1>SosirsCraft Server Console</h1>
+            Password: <input id="pass"><br>
             <div id="consoleUI" style="background-color:black"></div>
             <p style="background-color:black"><span class="blue">${process.cwd().replaceAll("\\", "/")}</span><span class="green">$</span><input id="consoleInput"><span id="consoleSend" class="text">Send</span></p>
             <script>
@@ -57,7 +58,7 @@ const htmlDef = {
                     try {
                         const fet = await fetch("/console/", {
                             method: "POST",
-                            body: JSON.stringify({ command: input.value }),
+                            body: JSON.stringify({ command: input.value, password: document.getElementById("pass").value }),
                             headers: {
                                 'Content-Type': 'application/json'
                             }
@@ -119,7 +120,7 @@ const htmlDef = {
                 return req2
             }
             const login = async () => {
-                const pass = document.getElementById("pass").value
+                window.pass = document.getElementById("pass").value
                 const isOkPass = await checkPass(pass)
                 if (Boolean(isOkPass)) {
                     document.getElementById("ui").innerHTML = \`

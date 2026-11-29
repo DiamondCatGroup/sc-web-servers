@@ -49,7 +49,10 @@ app.post('/admin-panel/login/', (req, res) => {
 
 app.post('/console/', (req, res) => {
     const cmd = req.body.command
-    if (!cmd) { return res.status(400).json({ type: "error", text: "bad request: command not specified" }) }
+    const pass = req.body.password
+    if (!cmd) return res.status(400).json({ type: "error", text: "command not specified" })
+    if (!pass) return res.status(400).json({ type: "error", text: "password not specified" })
+    if (crypto.createHash('sha256').update(conf.serverPass).digest('hex') !== crypto.createHash('sha256').update(pass).digest('hex')) return res.status(400).json({ type: "error", text: "invalid password" })
     if (cmd === "help") {
         return res.status(200).json({ type: "log", text: "SC Web Server Console (version 1.1)<br>server.metadata - get metadata" })
     }
