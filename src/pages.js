@@ -110,7 +110,10 @@ const htmlDef = {
             const checkPass = async (pass) => {
                 const req = await fetch("/admin-panel/login/", {
                     method: "POST",
-                    body: JSON.stringify({ password: pass })
+                    body: JSON.stringify({ password: pass }),
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
                 })
                 const req2 = await req.text()
                 return req2
@@ -118,7 +121,7 @@ const htmlDef = {
             const login = async () => {
                 const pass = document.getElementById("pass").value
                 const isOkPass = await checkPass(pass)
-                if (isOkPass === true) {
+                if (Boolean(isOkPass)) {
                     document.getElementById("ui").innerHTML = \`
                         <h1>Admin panel</h1>
                         <h2>$\{user\}@${conf.title}</h2>
