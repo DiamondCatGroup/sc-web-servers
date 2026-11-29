@@ -84,7 +84,7 @@ class ScWebServers {
                         },
                         ACTION: {
                             type: Scratch.ArgumentType.STRING,
-                            menu: "USER_BAN_UNBAN"
+                            menu: "USER_ACT"
                         }
                     }
                 },
@@ -101,13 +101,15 @@ class ScWebServers {
                 }
             ],
             menus: {
-                ADMIN_ADD_DEL: {
+                USER_ACT: {
                     acceptReporters: true,
-                    items: ['add', 'delete']
-                },
-                USER_BAN_UNBAN: {
-                    acceptReporters: true,
-                    items: ['ban', 'unban','kick','mute','unmute','admin','unadmin']
+                    items: [
+                        'ban',
+                        'unban',
+                        'kick',
+                        'admin',
+                        'unadmin'
+                    ]
                 }
             }
         };
@@ -182,6 +184,7 @@ class ScWebServers {
                 break
             case "unadmin":
                 this.server.send(JSON.stringify({ type: "admin-delete", user: args.ADMIN }))
+                break
             case "kick":
                 this.server.send(JSON.stringify({ type: "kick", user: args.ADMIN }))
         }
