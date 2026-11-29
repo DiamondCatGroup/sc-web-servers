@@ -1,5 +1,4 @@
-- description, max users in index.js
-- title in config.json
-- loca.lt subdomain in package.json
-- Pages content in pages.js
+- description, max users, title in config.json
+- localtunnel subdomain in package.json
+- Page content in pages.js
 - default world in world.json
