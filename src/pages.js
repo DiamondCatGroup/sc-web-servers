@@ -1,4 +1,4 @@
-import conf from "./config.json" with { type: "json" } 
+import conf from "../config.json" with { type: "json" } 
 import crypto from "node:crypto"
 
 const htmlDef = {
@@ -95,27 +95,39 @@ const htmlDef = {
         <head>
             <title>Admin panel</title>
         </head>
+        <body>
+            <div id="ui">
+                <h1>Admin panel</h1>
+                <h2><span id="user">user</span>@${conf.title}</h2>
+                <input id="pass"><button onclick="login()">login</button>
+            </div>
+        </body>
         <script>
             const url = new URL(window.location)
             const sp = url.searchParams
             const user = sp.get("user")
-            const ifPassword = ${conf.serverPass ? true : false}
-            const passwordHash = ${crypto.createHash('sha256').update(conf.serverPass).digest('hex')}
+            document.getElementById("user").textContent = user
             const checkPass = async (pass) => {
-                async sha256(text) {
-                    text = text.text
-                    const val = new TextEncoder().encode(text)
-                    const hashBuffer = await crypto.subtle.digest('SHA-256', val)
-                    const arr = new Uint8Array(hashBuffer)
-                    return arr.reduce((a, b) => a + b.toString(16).padStart(2, '0'), '')
+                const req = await fetch("/admin-panel/login/", {
+                    method: "POST",
+                    body: JSON.stringify({ password: pass })
+                })
+                const req2 = await req.text()
+                return req2
+            }
+            const login = async () => {
+                const pass = document.getElementById("pass").value
+                const isOkPass = await checkPass(pass)
+                if (isOkPass === true) {
+                    document.getElementById("ui").innerHTML = \`
+                        <h1>Admin panel</h1>
+                        <h2>$\{user\}@${conf.title}</h2>
+                    \`
+                } else {
+                    alert("Wrong password!")
                 }
-                const hashPass = sha256(pass)
-                return hashPass === passwordHash
             }
         </script>
-        <body>
-            <h1>In dev</h1>
-        </body>
     </html>
     `
 }

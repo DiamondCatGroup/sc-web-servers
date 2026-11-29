@@ -2,6 +2,7 @@ import { app } from "./app.cjs";
 import defaultWorld from "./multiplayer_default_world.json" with { type: "json" } 
 import conf from "./config.json" with { type: "json" } 
 import htmlDef from "./src/pages.js";
+import crypto from "node:crypto"
 
 const { env } = conf
 
@@ -38,6 +39,12 @@ app.get('/admin-panel/', (req, res) => {
     if (info.metadataSRV.banned.includes(req.query["user"])) { return res.status(403).json({ ok: false, statuscode: 403, error: "Banned user" }) }
     if (!info.metadataSRV.admins.includes(req.query["user"])) { return res.status(403).json({ ok: false, statuscode: 403, error: "User not a admin" }) }
     return res.status(200).send(htmlDef["/admin-panel/"])
+})
+
+app.post('/admin-panel/login/', (req, res) => {
+    if (!req.body) return res.status(400).send(false)
+    if (!req.body.password) return res.status(400).send(false)
+    return res.status(200).send(crypto.createHash('sha256').update(conf.serverPass).digest('hex') === crypto.createHash('sha256').update(req.body.password).digest('hex'))
 })
 
 app.post('/console/', (req, res) => {

@@ -1,4 +1,5 @@
-- title, description, max users in index.js
+- description, max users in index.js
+- title in config.json
 - loca.lt subdomain in package.json
-- Pages content in index.js
+- Pages content in pages.js
 - default world in multiplayer_default_world.json
