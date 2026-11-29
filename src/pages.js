@@ -15,6 +15,7 @@ const htmlDef = {
                 <li><a href="https://github.com/DiamondCatGroup/sc-web-servers/blob/main/README.md">Documentation</a></li>
                 <li><a href="https://github.com/DiamondCatGroup/sc-web-servers/issues">Bugs</a></li>
                 <li><a href="/console/">Console</a></li>
+                <li><a href="/admin-panel/">Admin panel</a></li>
             </ul>
         </body>
     </html>
