@@ -1,5 +1,6 @@
 {
     "serverPass": "",
+    "title": "SosirsCraft Server",
     "env": {
         "PORT": 3000
     }

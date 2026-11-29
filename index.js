@@ -11,9 +11,9 @@ let info = {
     pos: {},
     metadataSRV: {
         userLimit: 20,
-        title: "SosirsCraft server",
+        title: conf.title || "SosirsCraft server",
         description: "SC Web Server",
-        serverVersion: "1.0",
+        serverVersion: "1.1",
         currentUsers: 0,
         admins: ["admin"],
         banned: []
@@ -31,6 +31,13 @@ app.get('/', (req, res) => {
 
 app.get('/console/', (req, res) => {
     return res.status(200).send(htmlDef["/console/"])
+})
+
+app.get('/admin-panel/', (req, res) => {
+    if (!req.query["user"]) { return res.status(400).json({ ok: false, statuscode: 400, error: "Invalid user" }) }
+    if (info.metadataSRV.banned.includes(req.query["user"])) { return res.status(403).json({ ok: false, statuscode: 403, error: "Banned user" }) }
+    if (!info.metadataSRV.admins.includes(req.query["user"])) { return res.status(403).json({ ok: false, statuscode: 403, error: "User not a admin" }) }
+    return res.status(200).send(htmlDef["/admin-panel/"])
 })
 
 app.post('/console/', (req, res) => {

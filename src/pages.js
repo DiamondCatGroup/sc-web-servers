@@ -1,3 +1,6 @@
+import conf from "./config.json" with { type: "json" } 
+import crypto from "node:crypto"
+
 const htmlDef = {
     "/": `
     <html>
@@ -84,6 +87,34 @@ const htmlDef = {
                     }
                 }
             </script>
+        </body>
+    </html>
+    `,
+    "/admin-panel/": `
+    <html>
+        <head>
+            <title>Admin panel</title>
+        </head>
+        <script>
+            const url = new URL(window.location)
+            const sp = url.searchParams
+            const user = sp.get("user")
+            const ifPassword = ${conf.serverPass ? true : false}
+            const passwordHash = ${crypto.createHash('sha256').update(conf.serverPass).digest('hex')}
+            const checkPass = async (pass) => {
+                async sha256(text) {
+                    text = text.text
+                    const val = new TextEncoder().encode(text)
+                    const hashBuffer = await crypto.subtle.digest('SHA-256', val)
+                    const arr = new Uint8Array(hashBuffer)
+                    return arr.reduce((a, b) => a + b.toString(16).padStart(2, '0'), '')
+                }
+                const hashPass = sha256(pass)
+                return hashPass === passwordHash
+            }
+        </script>
+        <body>
+            <h1>In dev</h1>
         </body>
     </html>
     `
