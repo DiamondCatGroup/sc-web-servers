@@ -19,6 +19,7 @@ let info = {
         admins: ["admin"],
         banned: [],
         whitelist: [],
+        chatmuted: [],
         whitelistRequired:false
     }
 }
