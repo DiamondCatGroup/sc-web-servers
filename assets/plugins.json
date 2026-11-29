@@ -2,7 +2,7 @@
     "list": [
         {
             "name": "Example Plugin",
-            "id": "exmaple",
+            "id": "example",
             "version": "1.0.0",
             "author": "dct",
             "file": "./assets/plugins/example.js",
