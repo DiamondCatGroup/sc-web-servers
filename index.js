@@ -25,6 +25,7 @@ let info = {
 }
 
 const securityCheck = (req, res, next) => {
+    if (!conf.bannedIps) return res.status(500).json({ ok: false, error: "error with security check" })
     const ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress
     if (conf.bannedIps.includes(ip)) {
         return res.status(403).json({ ok: false, error: "banned ip" })
