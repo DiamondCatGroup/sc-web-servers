@@ -1,11 +1,12 @@
 {
     "list": [
         {
-            "name": "",
-            "id": "",
+            "name": "Example Plugin",
+            "id": "exmaple",
             "version": "1.0.0",
-            "author": "",
-            "file": "./assets/plugins/.js"
+            "author": "dct",
+            "file": "./assets/plugins/example.js",
+            "type": "class"
         }
     ]
 }
