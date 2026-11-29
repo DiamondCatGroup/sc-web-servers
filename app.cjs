@@ -10,7 +10,6 @@ app.use(
 			"https://dashblocks.org",
 			"https://www.dashblocks.org",
 			"https://gh.dashblocks.org",
-			"https://neo-mod.github.io",
 			"https://diamondcatgroup.github.io"
 		]
 	})

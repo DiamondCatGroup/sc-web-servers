@@ -14,7 +14,7 @@ let info = {
         userLimit: 20,
         title: conf.title || "SosirsCraft server",
         description: "SC Web Server",
-        serverVersion: "1.1",
+        serverVersion: conf.serverapi || "1.1",
         currentUsers: 0,
         admins: ["admin"],
         banned: []
@@ -55,13 +55,13 @@ app.post('/console/', (req, res) => {
     if (crypto.createHash('sha256').update(conf.serverPass).digest('hex') !== crypto.createHash('sha256').update(pass).digest('hex')) return res.status(400).json({ type: "error", text: "invalid password" })
     if (cmd === "help") {
         return res.status(200).json({ type: "log", text: "SC Web Server Console (version 1.1)<br>server.metadata - get metadata" })
-    }
-    if (cmd === "server.metadata") {
+    } else if (cmd === "server.metadata") {
         return res.status(200).json({ type: "log", text: JSON.stringify(info.metadataSRV) })
     }
 })
 
 app.ws('/ws', function(ws, req) {
+    info.metadataSRV.currentUsers++
     ws.on('message', function(msg) {
         console.log(msg)
         try {
