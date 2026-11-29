@@ -1,5 +1,5 @@
 {
-    "serverPass": "",
+    "serverPass": "pass",
     "title": "SosirsCraft Server",
     "description": "Change this in config.json",
     "userLimit": 20,
