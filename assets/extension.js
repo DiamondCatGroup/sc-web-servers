@@ -69,21 +69,6 @@ class ScWebServers {
                     text: "get server metadata"
                 },
                 {
-                    opcode: "adminAct",
-                    blockType: Scratch.BlockType.COMMAND,
-                    text: "admin [ADMIN] [ACTION]",
-                    arguments: {
-                        ADMIN: {
-                            type: Scratch.ArgumentType.STRING,
-                            defaultValue: "User123"
-                        },
-                        ACTION: {
-                            type: Scratch.ArgumentType.STRING,
-                            menu: "ADMIN_ADD_DEL"
-                        }
-                    }
-                },
-                {
                     opcode: "disconnect",
                     blockType: Scratch.BlockType.COMMAND,
                     text: "disconnect"
@@ -122,7 +107,7 @@ class ScWebServers {
                 },
                 USER_BAN_UNBAN: {
                     acceptReporters: true,
-                    items: ['ban', 'unban']
+                    items: ['ban', 'unban','kick','mute','unmute','admin','unadmin']
                 }
             }
         };
