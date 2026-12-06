@@ -100,6 +100,14 @@ app.ws('/ws', securityCheck, function(ws, req) {
             } else if (JSON.parse(msg).type === "kick") {
                 if (!info.metadataSRV.banned.includes(JSON.parse(msg).user)) info.metadataSRV.banned.push(JSON.parse(msg).user)
                 else if (info.metadataSRV.banned.includes(JSON.parse(msg).user)) info.metadataSRV.banned.splice(info.metadataSRV.banned.indexOf(JSON.parse(msg).user), 1)    
+            } else if (JSON.parse(msg).type === "set-inventory") {
+                info.inventory[JSON.parse(msg).user] = JSON.parse(msg).inventory
+            } else if (JSON.parse(msg).type === "get-inventory") {
+                return info.inventory[JSON.parse(msg).user]
+            } else if (JSON.parse(msg).type === "set-pos") {
+                info.pos[JSON.parse(msg).user] = JSON.parse(msg).pos
+            } else if (JSON.parse(msg).type === "get-pos") {
+                return info.pos[JSON.parse(msg).user]
             }
         } catch (e) {
             console.error(`Error: ${e.message}`)

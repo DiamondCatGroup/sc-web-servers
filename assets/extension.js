@@ -89,6 +89,25 @@ class ScWebServers {
                     }
                 },
                 {
+                    opcode: "userSetInventoryPos",
+                    blockType: Scratch.BlockType.COMMAND,
+                    text: "user set [ACTION] [USER] to [DATA]",
+                    arguments: {
+                        USER: {
+                            type: Scratch.ArgumentType.STRING,
+                            defaultValue: "User123"
+                        },
+                        ACTION: {
+                            type: Scratch.ArgumentType.STRING,
+                            menu: "USER_SET_ACT"
+                        },
+                        DATA: {
+                            type: Scratch.ArgumentType.STRING,
+                            defaultValue: ""
+                        },
+                    }
+                },
+                {
                     opcode: "getInfoOfServer",
                     blockType: Scratch.BlockType.COMMAND,
                     text: "info of server [URL]",
@@ -109,6 +128,13 @@ class ScWebServers {
                         'kick',
                         'admin',
                         'unadmin'
+                    ]
+                },
+                USER_SET_ACT: {
+                    acceptReporters: true,
+                    items: [
+                        'inventory',
+                        'pos'
                     ]
                 }
             }
@@ -180,13 +206,25 @@ class ScWebServers {
                 this.server.send(JSON.stringify({ type: "user-unban", user: args.USER }))
                 break
             case "admin":
-                this.server.send(JSON.stringify({ type: "admin-add", user: args.ADMIN }))
+                this.server.send(JSON.stringify({ type: "admin-add", user: args.USER }))
                 break
             case "unadmin":
-                this.server.send(JSON.stringify({ type: "admin-delete", user: args.ADMIN }))
+                this.server.send(JSON.stringify({ type: "admin-delete", user: args.USER }))
                 break
             case "kick":
-                this.server.send(JSON.stringify({ type: "kick", user: args.ADMIN }))
+                this.server.send(JSON.stringify({ type: "kick", user: args.USER }))
+                break
+        }
+    }
+
+    userSetInventoryPos (args) {
+        switch (args.ACTION) {
+            case "inventory":
+                this.server.send(JSON.stringify({ type: "set-inventory", user: args.USER, inventory: args.data }))
+                break
+            case "pos":
+                this.server.send(JSON.stringify({ type: "set-pos", user: args.USER, pos: args.data }))
+                break
         }
     }
 
