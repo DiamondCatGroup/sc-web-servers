@@ -1,4 +1,5 @@
 - description, max users, title in config.json
 - localtunnel subdomain in package.json
+- port for localtunnel in package.js
 - Page content in pages.js
 - default world in world.json
