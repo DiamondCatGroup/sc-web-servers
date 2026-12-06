@@ -14,7 +14,7 @@ let info = {
         userLimit: conf.userLimit|| 20,
         title: conf.title || "SosirsCraft server",
         description: conf.description|| "",
-        serverVersion: conf.serverapi || "1.1",
+        serverVersion: conf.serverapi || "1.2",
         currentUsers: 0,
         admins: ["admin"],
         banned: [],
