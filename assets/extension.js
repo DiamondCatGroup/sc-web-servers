@@ -25,7 +25,7 @@ class ScWebServers {
                 {
                     opcode: "onMessage",
                     blockType: Scratch.BlockType.COMMAND,
-                    text: "set callback for get messages from server",
+                    text: "set callback for messages from server",
                 },
                 {
                     opcode: "ping",
@@ -91,7 +91,7 @@ class ScWebServers {
                 {
                     opcode: "userSetInventoryPos",
                     blockType: Scratch.BlockType.COMMAND,
-                    text: "user set [ACTION] [USER] to [DATA]",
+                    text: "set [ACTION] [USER] to [DATA]",
                     arguments: {
                         USER: {
                             type: Scratch.ArgumentType.STRING,
@@ -127,7 +127,17 @@ class ScWebServers {
                         'unban',
                         'kick',
                         'admin',
-                        'unadmin'
+                        'unadmin',
+                        'mute',
+                        'unmute',
+                        'whitelist'
+                        'unwhitelist'
+                    ]},
+                IP_ACT: {
+                    acceptReporters: true,
+                    items: [
+                        'ban',
+                        'unban',
                     ]
                 },
                 USER_SET_ACT: {
