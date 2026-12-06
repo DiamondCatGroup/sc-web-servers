@@ -10,7 +10,7 @@ async function InitConfig() {
 
     let cnf = await readJson("config.json");
     cnf.serverPass = password;
-    await writeJson("config.json", await readJson("config.json"));
+    await writeJson("config.json", cnf);
 
     rl.close();
 }
