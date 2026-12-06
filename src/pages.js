@@ -46,7 +46,7 @@ let htmlDef = {
             </style>
         </head>
         <body>
-            <h1>SosirsCraft Server Console</h1>
+            <h1>SosirsCraft Server | Console</h1>
             Password: <input id="pass"><br>
             <div id="consoleUI" style="background-color:black"></div>
             <p style="background-color:black"><span class="blue">${process.cwd().replaceAll("\\", "/")}</span><span class="green">$</span><input id="consoleInput"><span id="consoleSend" class="text">Send</span></p>
@@ -94,7 +94,7 @@ let htmlDef = {
     "/admin-panel/": `
     <html>
         <head>
-            <title>Admin panel</title>
+            <title>SosirsCraft Server " Admin panel</title>
         </head>
         <body>
             <div id="ui">
