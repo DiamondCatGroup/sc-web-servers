@@ -12,12 +12,13 @@ let info = {
     pos: {},
     metadataSRV: {
         userLimit: conf.userLimit|| 20,
-        title: conf.title || "SosirsCraft server",
-        description: conf.description|| "",
-        serverVersion: conf.serverapi || "1.1",
+        title: conf.title || "Name is missing",
+        description: conf.description|| "Desc missing",
+        serverVersion: conf.serverapi || "1.2",
         currentUsers: 0,
         admins: ["admin"],
         banned: [],
+        clientipban: [],
         whitelist: [],
         chatmuted: [],
         whitelistRequired: false
@@ -47,7 +48,7 @@ app.get('/console/', securityCheck, (req, res) => {
 })
 
 app.get('/admin-panel/', securityCheck, (req, res) => {
-    if (!req.query["user"]) { return res.status(400).json({ ok: false, statuscode: 400, error: "Invalid user" }) }
+    if (!req.query["user"]) { return res.status(400).json({ ok: false, statuscode: 400, error: "user parameter missing" }) }
     if (info.metadataSRV.banned.includes(req.query["user"])) { return res.status(403).json({ ok: false, statuscode: 403, error: "Banned user" }) }
     if (!info.metadataSRV.admins.includes(req.query["user"])) { return res.status(403).json({ ok: false, statuscode: 403, error: "User not a admin" }) }
     return res.status(200).send(htmlDef["/admin-panel/"])
