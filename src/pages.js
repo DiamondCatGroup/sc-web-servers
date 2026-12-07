@@ -94,7 +94,7 @@ let htmlDef = {
     "/admin-panel/": `
     <html>
         <head>
-            <title>SosirsCraft Server " Admin panel</title>
+            <title>SosirsCraft Server | Admin panel</title>
         </head>
         <body>
             <div id="ui">
