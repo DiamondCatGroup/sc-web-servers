@@ -3,7 +3,6 @@
     "title": "SosirsCraft Server",
     "description": "Change this in config.json",
     "userLimit": 20,
-    "serverapi": "1.1",
     "env": {
         "PORT": 3000
     },
