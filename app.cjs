@@ -4,7 +4,7 @@ var expressWs = require('express-ws')(app);
 var cors = require('cors')
 
 app.use(
-	express.json({ limit: "5mb" }),
+	express.json({ limit: "6mb" }),
 	cors({
 		origin: [
 			"https://dashblocks.org",
