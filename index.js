@@ -94,7 +94,7 @@ app.ws('/ws', securityCheck, function(ws, req) {
                 else throw new Error("User is not an admin")
             } else if (JSON.parse(msg).type === "user-ban") {
                 if (!info.metadataSRV.banned.includes(JSON.parse(msg).user)) info.metadataSRV.banned.push(JSON.parse(msg).user)
-                else throw new Error("User is banned")
+                else throw new Error("User is already banned")
             } else if (JSON.parse(msg).type === "user-unban") {
                 if (info.metadataSRV.banned.includes(JSON.parse(msg).user)) info.metadataSRV.banned.splice(info.metadataSRV.banned.indexOf(JSON.parse(msg).user), 1)
                 else throw new Error("User is not banned")
