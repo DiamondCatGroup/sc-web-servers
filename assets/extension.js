@@ -76,7 +76,7 @@ class ScWebServers {
                 {
                     opcode: "userAct",
                     blockType: Scratch.BlockType.COMMAND,
-                    text: "user [USER] [ACTION]",
+                    text: "perform [ACTION] [USER]",
                     arguments: {
                         USER: {
                             type: Scratch.ArgumentType.STRING,
