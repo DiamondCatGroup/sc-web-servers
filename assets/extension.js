@@ -25,7 +25,7 @@ class ScWebServers {
                 {
                     opcode: "onMessage",
                     blockType: Scratch.BlockType.COMMAND,
-                    text: "set callback for messages from server",
+                    text: "receive message",
                 },
                 {
                     opcode: "ping",
@@ -91,7 +91,7 @@ class ScWebServers {
                 {
                     opcode: "userSetInventoryPos",
                     blockType: Scratch.BlockType.COMMAND,
-                    text: "set [ACTION] [USER] to [DATA]",
+                    text: "set [ACTION] of [USER] to [DATA]",
                     arguments: {
                         USER: {
                             type: Scratch.ArgumentType.STRING,
