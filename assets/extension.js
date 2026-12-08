@@ -130,8 +130,8 @@ class ScWebServers {
                         'unadmin',
                         'mute',
                         'unmute',
-                        'whitelist'
-                        'unwhitelist'
+                        'whitelist',
+                        'unwhitelist',
                     ]},
                 IP_ACT: {
                     acceptReporters: true,
@@ -144,7 +144,7 @@ class ScWebServers {
                     acceptReporters: true,
                     items: [
                         'inventory',
-                        'pos'
+                        'pos',
                     ]
                 }
             }
