@@ -145,6 +145,8 @@ class ScWebServers {
                     items: [
                         'inventory',
                         'pos',
+                        'prefixes',
+                        'current prefix'
                     ]
                 }
             }
