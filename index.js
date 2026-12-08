@@ -81,9 +81,9 @@ app.ws('/ws', securityCheck, function(ws, req) {
             if (msg === "ping") {
                 ws.send("pong")
             } else if (JSON.parse(msg).type === "world-get") {
-                ws.send(JSON.stringify(info.world))
+                ws.send(JSON.stringify(info.world.blocks))
             } else if (JSON.parse(msg).type === "world-set") {
-                info.world = JSON.parse(msg).world
+                info.world.blocks = JSON.parse(msg).world
             } else if (JSON.parse(msg).type === "metadata-get") {
                 ws.send(JSON.stringify(info.metadataSRV))
             } else if (JSON.parse(msg).type === "admin-add") {
