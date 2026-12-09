@@ -124,12 +124,12 @@ class ScWebServers {
                 },
                 {
                     opcode: "getInfoOfServer",
-                    blockType: Scratch.BlockType.COMMAND,
+                    blockType: Scratch.BlockType.REPORTER,
                     text: "info of server [URL]",
                     arguments: {
                         URL: {
                             type: Scratch.ArgumentType.STRING,
-                            defaultValue: "ws://localhost:3000/ws"
+                            defaultValue: "ws://localhost:3000/"
                         }
                     }
                 }
@@ -266,7 +266,10 @@ class ScWebServers {
         }
     }
 
-    getInfoOfServer () {}
+    async getInfoOfServer (args) {
+        const req = await (await fetch(`${args.url}info`)).json()
+        return req
+    }
 }
 
 Scratch.extensions.register(new ScWebServers())

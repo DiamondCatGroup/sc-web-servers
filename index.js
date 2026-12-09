@@ -54,6 +54,10 @@ app.get('/admin-panel/', securityCheck, (req, res) => {
     return res.status(200).send(htmlDef["/admin-panel/"])
 })
 
+app.get('/metainfo', securityCheck, (req, res) => {
+    return res.status(200).json(info.metadataSRV)
+})
+
 app.post('/admin-panel/login/', securityCheck, (req, res) => {
     if (!req.body) return res.status(400).send(false)
     if (!req.body.password) return res.status(400).send(false)
