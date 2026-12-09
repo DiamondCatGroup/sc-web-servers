@@ -119,6 +119,9 @@ app.ws('/ws', securityCheck, function(ws, req) {
             ws.send(`Error: ${e.message}`)
         }
     })
+    ws.on('close', () => {
+        info.metadataSRV.currentUsers--
+    })
     console.log('socket', req.world)
 })
 
