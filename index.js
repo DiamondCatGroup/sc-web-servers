@@ -109,11 +109,11 @@ app.ws('/ws', securityCheck, function(ws, req) {
             } else if (JSON.parse(msg).type === "set-inventory") {
                 info.inventory[JSON.parse(msg).user] = JSON.parse(msg).inventory
             } else if (JSON.parse(msg).type === "get-inventory") {
-                return info.inventory[JSON.parse(msg).user]
+                ws.send(info.inventory[JSON.parse(msg).user])
             } else if (JSON.parse(msg).type === "set-pos") {
                 info.pos[JSON.parse(msg).user] = JSON.parse(msg).pos
             } else if (JSON.parse(msg).type === "get-pos") {
-                return info.pos[JSON.parse(msg).user]
+                ws.send(info.pos[JSON.parse(msg).user])
             }
         } catch (e) {
             console.error(`Error: ${e.message}`)
