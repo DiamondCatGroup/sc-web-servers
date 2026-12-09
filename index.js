@@ -67,7 +67,7 @@ app.get('/admin-panel/', securityCheck, (req, res) => {
     return res.status(200).send(htmlDef["/admin-panel/"])
 })
 
-app.get('/metainfo', securityCheck, (req, res) => {
+app.get(['/metainfo', '/metadata'], securityCheck, (req, res) => {
     return res.status(200).json(info.metadataSRV)
 })
 
