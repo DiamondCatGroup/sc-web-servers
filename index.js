@@ -119,7 +119,7 @@ app.ws('/ws', securityCheck, function(ws, req) {
             ws.send(`Error: ${e.message}`)
         }
     })
-    console.log('socket', req.world)
+    console.log('socket')
 })
 
 app.listen(env.PORT || 3000);
