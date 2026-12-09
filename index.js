@@ -26,6 +26,7 @@ let info = {
 }
 
 const securityCheck = (req, res, next) => {
+    if (!conf) return res.status(500).json({ ok: false, error: "config.json missing" })
     if (!conf.bannedIps) return res.status(500).json({ ok: false, error: "bannedIps missing from config.json" })
     const ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress
     if (conf.bannedIps.includes(ip)) {
@@ -78,7 +79,7 @@ app.post('/console/', securityCheck, (req, res) => {
 })
 
 app.ws('/ws', securityCheck, function(ws, req) {
-    info.metadataSRV.currentUsers++
+    console.log('socket')
     ws.on('message', function(msg) {
         console.log(msg)
         try {
@@ -119,7 +120,6 @@ app.ws('/ws', securityCheck, function(ws, req) {
             ws.send(`Error: ${e.message}`)
         }
     })
-    console.log('socket')
 })
 
 app.listen(env.PORT || 3000);
