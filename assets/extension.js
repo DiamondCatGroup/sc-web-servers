@@ -129,7 +129,7 @@ class ScWebServers {
                     arguments: {
                         URL: {
                             type: Scratch.ArgumentType.STRING,
-                            defaultValue: "ws://localhost:3000/"
+                            defaultValue: "http://localhost:3000/"
                         }
                     }
                 }
