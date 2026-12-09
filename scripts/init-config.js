@@ -7,9 +7,11 @@ async function InitConfig() {
     const rl = readline.createInterface({ input, output });
 
     const password = await rl.question('password: ');
+    const description = await rl.question('description: ');
 
     let cnf = await readJson("config.json");
     cnf.serverPass = password;
+    cnf.description = description;
     await writeJson("config.json", cnf);
 
     rl.close();
