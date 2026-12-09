@@ -267,7 +267,7 @@ class ScWebServers {
     }
 
     async getInfoOfServer (args) {
-        const req = await (await fetch(`${args.url}metainfo`)).json()
+        const req = await (await fetch(`${args.URL}metainfo`)).json()
         return req
     }
 }
