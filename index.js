@@ -78,10 +78,9 @@ app.post('/console/', securityCheck, (req, res) => {
     }
 })
 
-app.ws('/ws', securityCheck, function(ws, req) {
+app.ws('/ws', function(ws, req) {
     console.log('socket')
     ws.on('message', function(msg) {
-        console.log(msg)
         try {
             if (msg === "ping") {
                 ws.send("pong")
