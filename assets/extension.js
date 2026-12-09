@@ -108,6 +108,21 @@ class ScWebServers {
                     }
                 },
                 {
+                    opcode: "userGetInventoryPos",
+                    blockType: Scratch.BlockType.COMMAND,
+                    text: "get [ACTION] of [USER]",
+                    arguments: {
+                        USER: {
+                            type: Scratch.ArgumentType.STRING,
+                            defaultValue: "User123"
+                        },
+                        ACTION: {
+                            type: Scratch.ArgumentType.STRING,
+                            menu: "USER_SET_ACT"
+                        }
+                    }
+                },
+                {
                     opcode: "getInfoOfServer",
                     blockType: Scratch.BlockType.COMMAND,
                     text: "info of server [URL]",
@@ -236,6 +251,17 @@ class ScWebServers {
                 break
             case "pos":
                 this.server.send(JSON.stringify({ type: "set-pos", user: args.USER, pos: args.data }))
+                break
+        }
+    }
+
+    userGetInventoryPos (args) {
+        switch (args.ACTION) {
+            case "inventory":
+                this.server.send(JSON.stringify({ type: "get-inventory", user: args.USER, inventory: args.data }))
+                break
+            case "pos":
+                this.server.send(JSON.stringify({ type: "get-pos", user: args.USER, pos: args.data }))
                 break
         }
     }
