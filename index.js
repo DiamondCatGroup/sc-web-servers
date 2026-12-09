@@ -35,6 +35,18 @@ const securityCheck = (req, res, next) => {
     return next()
 }
 
+const securityCheckWs = (ws, req) => {
+    const sEnd = (t) => {
+        ws.send((typeof t === "object") ? JSON.stringify(t) : t)
+    }
+    if (!conf) return sEnd({ ok: false, error: "config.json missing" })
+    if (!conf.bannedIps) return sEnd({ ok: false, error: "bannedIps missing from config.json" })
+    const ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress
+    if (conf.bannedIps.includes(ip)) {
+        return sEnd({ ok: false, error: "banned ip" })
+    }
+}
+
 app.use(function (req, res, next) {
     console.log('middleware')
     return next()
@@ -80,6 +92,7 @@ app.post('/console/', securityCheck, (req, res) => {
 
 app.ws('/ws', function(ws, req) {
     console.log('socket')
+    securityCheckWs(ws, req)
     ws.on('message', function(msg) {
         try {
             if (msg === "ping") {
