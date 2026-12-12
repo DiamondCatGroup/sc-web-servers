@@ -16,7 +16,7 @@ let info = {
         description: conf.description|| "Desc missing",
         serverVersion: "2.0",
         currentUsers: 0,
-        admins: ["admin"],
+        admins: ["User123"],
         banned: [],
         clientipban: [],
         whitelist: [],
