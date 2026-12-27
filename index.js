@@ -14,7 +14,7 @@ let info = {
         userLimit: conf.userLimit|| 20,
         title: conf.title || "Name is missing",
         description: conf.description|| "Desc missing",
-        serverVersion: "2.0",
+        serverVersion: "1.3",
         currentUsers: 0,
         admins: ["User123"],
         banned: [],
