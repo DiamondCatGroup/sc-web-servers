@@ -5,16 +5,17 @@ import htmlDef from "./src/pages.js";
 import crypto from "node:crypto"
 
 const { env } = conf
-
+const version = 2.0
 let info = {
     world: defaultWorld,
     inventory: {},
     pos: {},
+    
     metadataSRV: {
         userLimit: conf.userLimit|| 20,
         title: conf.title || "Name is missing",
         description: conf.description|| "Desc missing",
-        serverVersion: "2.0",
+        serverVersion: version,
         currentUsers: 0,
         admins: ["User123"],
         banned: [],
@@ -84,9 +85,11 @@ app.post('/console/', securityCheck, (req, res) => {
     if (!pass) return res.status(400).json({ type: "error", text: "password not specified" })
     if (crypto.createHash('sha256').update(conf.serverPass).digest('hex') !== crypto.createHash('sha256').update(pass).digest('hex')) return res.status(400).json({ type: "error", text: "invalid password" })
     if (cmd === "help") {
-        return res.status(200).json({ type: "log", text: "SC Web Server Console (version 1.1)<br>server.metadata - get metadata" })
+        return res.status(200).json({ type: "log", text: "SC Web Server Console (version 1.1)<br>server.metadata - get metadata<br>server.version - get version" })
     } else if (cmd === "server.metadata") {
         return res.status(200).json({ type: "log", text: JSON.stringify(info.metadataSRV) })
+    }else if (cmd === "server.version") {
+        return res.status(200).json({ type: "log", text: version })
     }
 })
 
